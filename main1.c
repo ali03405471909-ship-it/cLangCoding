@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
-
+#include<windows.h>
+ // today task is to manage the color and then check the output color separtat and final to the Header
 struct passenger
 {
 	int passenger_id;
@@ -60,6 +61,7 @@ struct space
 
 void addpassenger(struct passenger p[], int index)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
     p[index].passenger_id = index + 1;
 
     printf("\nEnter passenger name: ");
@@ -68,26 +70,36 @@ void addpassenger(struct passenger p[], int index)
     printf("\nEnter passport ID: ");
     scanf("%29s", p[index].passport_no);
 
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 11);
+    
     printf("\nPassenger added successfully!");
     printf("\nYour Passenger ID is: %d", p[index].passenger_id);
+    
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 }
 
 // this is use to display passenger
 void displaypassenger(struct passenger p[],int count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
+	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE),11 );
 	for(int i=0;i<count;i++)
 	{
-		printf("\n passenger:%d",p[i].passenger_id);
 		printf("\n name:%s",p[i].name);
-		printf("\n passenger:%s",p[i].passport_no);
+		printf("\n passport no:%s",p[i].passport_no);
 	}
-}
+		SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE),10 );
+} 
+
 //this is use to update passenger
 void updatepassenger(struct passenger p[],int count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	int id;
 	printf("enter passenger id:");
 	scanf("%d",&id);
+	
+	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 11);
 	
 	for(int i=0;i<count;i++)
 	{
@@ -97,14 +109,18 @@ void updatepassenger(struct passenger p[],int count)
 			scanf("%29s",p[i].name);
 			
 			printf("update succesfully");
+			SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 			return;
 		}
-	}
+	    	
+    }
 	printf("passenger not found");
+	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 }
 //this is use to delete passenger
 void deletepassenger(struct passenger p[],int *count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	int id;
 	
 	printf("enter pessenger id:");
@@ -123,6 +139,7 @@ void deletepassenger(struct passenger p[],int *count)
 			return;
 		}
 	}
+	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 11);
 	printf("passenger not found");
 }
 //FLIGHT MANAGMENT SYSTEM
@@ -130,6 +147,7 @@ void deletepassenger(struct passenger p[],int *count)
 //this is use to add flight
 void addflight(struct flight f[],int index)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	
 	printf("\nenter flight no:");
 	scanf("%d",&f[index].flight_no);
@@ -148,6 +166,8 @@ void addflight(struct flight f[],int index)
 //This funchion is used to display flight
 void displayflight (struct flight f[],int count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 11);
 	for(int i=0;i<count;i++)
 	{
 		printf("\n flight no:%d",f[i].flight_no);
@@ -155,10 +175,12 @@ void displayflight (struct flight f[],int count)
 		printf("\n flight to:%s",f[i].to);
 		printf("\n flight date:%s",f[i].date);
 	}
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 }
 // this is the update funchion of update flight
 void updateflight(struct flight f[],int count )
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	int id;
 	
 	printf("enter flight id:");
@@ -186,6 +208,7 @@ void updateflight(struct flight f[],int count )
 //This is the Delete funtion of the Delete Flight
 void deleteflight(struct flight f[],int *count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	int id;
 	
 	printf("enter passenger id:");
@@ -210,6 +233,7 @@ void deleteflight(struct flight f[],int *count)
 //this is used to add ticket
 void addticket(struct ticket g[] ,int index)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	printf("\nenter ticker_no:");
 	scanf("%d",&g[index].ticket_id);
 	
@@ -221,11 +245,16 @@ void addticket(struct ticket g[] ,int index)
 	
 	printf("\nenter seat:");
 	scanf("%d",&g[index].seat_no);
+	
+	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 11);
+	printf("ticket added succesfully");
 }
 //this is used to display ticket
 
 void displayticket(struct ticket g[], int count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 11);
     if(count == 0)
     {
         printf("\nNo ticket record found!");
@@ -240,11 +269,13 @@ void displayticket(struct ticket g[], int count)
         printf("\nSeat No: %d", g[i].seat_no);
         printf("\n----------------------");
     }
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 }
 
 //this is used for update ticket
 void updateticket(struct ticket g[],int count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	int id;
 	
 	printf("enter id:");
@@ -271,6 +302,7 @@ void updateticket(struct ticket g[],int count)
 //this is used to delete ticket
 void deleteticket(struct ticket g[],int *count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	int id;
 	
 	printf("enter ticket id:");
@@ -296,6 +328,7 @@ void deleteticket(struct ticket g[],int *count)
 //this is used to add airport flight
 void addairport(struct airport h[],int index)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	printf("enter airport id:");
 	scanf("%d",&h[index].airport_id);
 	
@@ -307,15 +340,19 @@ void addairport(struct airport h[],int index)
 //this is used to display airport flight
 void displayairport(struct airport h[],int count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 11);
 	for(int i=0;i<count;i++)
 	{
 		printf("%d",h[i].airport_id);
 		printf("\n%d",&h[i].flight_no);
 	}
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 }
 //this is used to update airport
 void updateairport(struct airport h[],int count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	int id;
 	printf("enter airport id:");
 	scanf("%d",&id);
@@ -336,6 +373,7 @@ void updateairport(struct airport h[],int count)
 //this is used to delete airport
 void deleteairport(struct airport h[],int *count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	int id;
 	
 	printf("enter airport id:");
@@ -361,6 +399,7 @@ void deleteairport(struct airport h[],int *count)
 //this is used for airport allocation
 void addallocation(struct allocation a[],int index)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 	printf("enter allocation id:");
 	scanf("%d",&a[index].allocation_id);
 	
@@ -380,6 +419,8 @@ void addallocation(struct allocation a[],int index)
 //this is for to display allocation
 void displayallocation(struct allocation a[], int count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 11);
     if(count == 0)
     {
         printf("\nNo allocation record found!\n");
@@ -396,10 +437,12 @@ void displayallocation(struct allocation a[], int count)
 
         printf("\n-------------------------\n");
     }
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 }
 // this is for to update airport allocation
 void updateallocation(struct allocation a[], int count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
     int id;
     int found = 0;
 
@@ -437,6 +480,7 @@ void updateallocation(struct allocation a[], int count)
 //this is for to delete airport allocation
 void deleteallocation(struct allocation a[], int *count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
     int id;
     int found = 0;
 
@@ -471,6 +515,7 @@ void deleteallocation(struct allocation a[], int *count)
 // this is for to add space 
 void addspace(struct space s[], int index)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
     printf("\nenter space ID: ");
     scanf("%d", &s[index].space_id);
 
@@ -488,6 +533,8 @@ void addspace(struct space s[], int index)
 //this is for to display space station
 void displayspace(struct space s[], int count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 11);
     if(count == 0)
     {
         printf("\nNo space record found!");
@@ -503,10 +550,12 @@ void displayspace(struct space s[], int count)
 
         printf("\n----------------------\n");
     }
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
 }
 // this is for to update space station
 void updatespace(struct space s[], int count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
     int id;
     int found = 0;
 
@@ -541,6 +590,7 @@ void updatespace(struct space s[], int count)
 //this is for to delete space station
 void deletespace(struct space s[], int *count)
 {
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
     int id;
     int found = 0;
 
@@ -584,20 +634,17 @@ void showmenu()
 
 // MAIN FUNCHION
 
-
 int main()
 {
     int passengercount = 0;
     int flightcount = 0;
     int ticketcount = 0;
-    int airportcount = 0;
     int allocationcount = 0;
     int spacecount = 0;
 
     struct passenger passengers[100];
     struct flight flights[100];
     struct ticket tickets[100];
-    struct airport airports[100];
     struct allocation allocations[100];
     struct space spaces[100];
 
@@ -606,26 +653,27 @@ int main()
 
     while(choice != 0)
     {
-        system("cls");
+        SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 1);
+    	
+		printf("\t*******************************************************************  \n");
+    	printf("\t*                                                          		*  \n");
+		printf("\t*       SSSS  K   K  Y   Y  RRRR   OOO   U   U  TTTTT EEEEE		*  \n");
+		printf("\t*      S      K  K    Y Y   R   R O   O  U   U    T   E    		*  \n");
+		printf("\t*       SSS   KKK      Y    RRRR  O   O  U   U    T   EEEE 		*  \n");
+		printf("\t*          S  K  K     Y    R R   O   O  U   U    T   E    		*  \n");
+		printf("\t*      SSSS   K   K    Y    R  RR  OOO   UUUUU    T   EEEEE		*  \n");
+		printf("\t*                                                          		*  \n");
+		printf("\t*                                                                 *  \n");
+		printf("\t*                                                          		*  \n");
+		printf("\t*******************************************************************  \n");
 
-        printf("\t ******************************************************************* \n");
-        printf("\t *                                                                 * \n");
-        printf("\t *       SSSS  K   K  Y   Y  RRRR   OOO   U   U  TTTTT EEEEE       * \n");
-        printf("\t *      S      K  K    Y Y   R   R O   O  U   U    T   E           * \n");
-        printf("\t *       SSS   KKK      Y    RRRR  O   O  U   U    T   EEEE        * \n");
-        printf("\t *          S  K  K     Y    R R   O   O  U   U    T   E           * \n");
-        printf("\t *      SSSS   K   K    Y    R  RR  OOO   UUUUU    T   EEEEE       * \n");
-        printf("\t *                                                                 * \n");
-        printf("\t *                  FLIGHT MANAGEMENT SYSTEM                       * \n");
-        printf("\t *                                                                 * \n");
-        printf("\t ******************************************************************* \n");
-
+        SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
+        
         printf("\n1. Passenger Management");
         printf("\n2. Flight Management");
         printf("\n3. Ticket Management");
-        printf("\n4. Airport Management");
-        printf("\n5. Airport Allocation");
-        printf("\n6. Space Station");
+        printf("\n4. Airport Allocation");
+        printf("\n5. Space Station");
         printf("\n0. Exit");
 
         printf("\n\nEnter your choice: ");
@@ -636,11 +684,13 @@ int main()
             // PASSENGER MANAGEMENT
 
             case 1:
-                system("cls");
+            	system("cls");
+
                 subchoice = 1;
 
                 while(subchoice != 0)
                 {
+                    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
                     printf("\n\n===== PASSENGER MANAGEMENT =====");
 
                     printf("\n1. Add Passenger");
@@ -679,6 +729,7 @@ int main()
                             break;
 
                         case 0:
+                            printf("\nReturning to Main Menu...");
                             system("cls");
                             break;
 
@@ -692,11 +743,13 @@ int main()
             // FLIGHT MANAGEMENT
 
             case 2:
-                system("cls");
+            	system("cls");
+
                 subchoice = 1;
 
                 while(subchoice != 0)
                 {
+                    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
                     printf("\n\n===== FLIGHT MANAGEMENT =====");
 
                     printf("\n1. Add Flight");
@@ -735,6 +788,7 @@ int main()
                             break;
 
                         case 0:
+                            printf("\nReturning to Main Menu...");
                             system("cls");
                             break;
 
@@ -748,11 +802,13 @@ int main()
             // TICKET MANAGEMENT
 
             case 3:
-                system("cls");
+            	system("cls");
+
                 subchoice = 1;
 
                 while(subchoice != 0)
                 {
+                    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
                     printf("\n\n===== TICKET MANAGEMENT =====");
 
                     printf("\n1. Add Ticket");
@@ -791,62 +847,7 @@ int main()
                             break;
 
                         case 0:
-                            system("cls");
-                            break;
-
-                        default:
-                            printf("\nInvalid choice!");
-                    }
-                }
-                break;
-
-
-            // AIRPORT MANAGEMENT
-
-            case 4:
-                system("cls");
-                subchoice = 1;
-
-                while(subchoice != 0)
-                {
-                    printf("\n\n===== AIRPORT MANAGEMENT =====");
-
-                    printf("\n1. Add Airport");
-                    printf("\n2. Display Airport");
-                    printf("\n3. Update Airport");
-                    printf("\n4. Delete Airport");
-                    printf("\n0. Back to Main Menu");
-
-                    printf("\nEnter your choice: ");
-                    scanf("%d", &subchoice);
-
-                    switch(subchoice)
-                    {
-                        case 1:
-                            if(airportcount < 100)
-                            {
-                                addairport(airports, airportcount);
-                                airportcount++;
-                            }
-                            else
-                            {
-                                printf("\nArray is full!");
-                            }
-                            break;
-
-                        case 2:
-                            displayairport(airports, airportcount);
-                            break;
-
-                        case 3:
-                            updateairport(airports, airportcount);
-                            break;
-
-                        case 4:
-                            deleteairport(airports, &airportcount);
-                            break;
-
-                        case 0:
+                            printf("\nReturning to Main Menu...");
                             system("cls");
                             break;
 
@@ -859,12 +860,14 @@ int main()
 
             // AIRPORT ALLOCATION
 
-            case 5:
-                system("cls");
+            case 4:
+            	system("cls");
+
                 subchoice = 1;
 
                 while(subchoice != 0)
                 {
+                    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
                     printf("\n\n===== AIRPORT ALLOCATION =====");
 
                     printf("\n1. Add Allocation");
@@ -903,6 +906,7 @@ int main()
                             break;
 
                         case 0:
+                            printf("\nReturning to Main Menu...");
                             system("cls");
                             break;
 
@@ -915,12 +919,14 @@ int main()
 
             // SPACE STATION
 
-            case 6:
-                system("cls");
+            case 5:
+            	system("cls");
+
                 subchoice = 1;
 
                 while(subchoice != 0)
                 {
+                    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10);
                     printf("\n\n===== SPACE STATION =====");
 
                     printf("\n1. Add Space");
@@ -959,6 +965,7 @@ int main()
                             break;
 
                         case 0:
+                            printf("\nReturning to Main Menu...");
                             system("cls");
                             break;
 
@@ -967,25 +974,14 @@ int main()
                     }
                 }
                 break;
-
-
-            case 0:
-                system("cls");
-                printf("\n\nThank you for using SKYROUTE!");
-                printf("\nExiting Flight Management System...\n");
-                break;
-
-
-            default:
-                printf("\nInvalid choice! Please try again.");
         }
     }
-
     return 0;
 }
-
 	
 		
+		
+	
 		
 	
 	
